@@ -1,0 +1,569 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --docs-background: #121019;
+    --docs-surface: #1c1728;
+    --docs-primary: #b69af7;
+    --docs-primary-hover: #d3bfff;
+    --docs-primary-light: rgba(132, 110, 225, 0.15);
+    --docs-heading: #f5f2fb;
+    --docs-text: white;
+    --docs-muted: #9c93aa;
+    --docs-border: #2d273b;
+
+    --docs-container-width: 1440px;
+    --docs-sidebar-width: 275px;
+    --docs-header-height: 80px;
+}
+
+
+/* =========================================
+   GLOBAL STYLING
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Montserrat Alternates", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--docs-text);
+    background: var(--docs-background);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+::selection {
+    background: #6f56da;
+    color: #ffffff;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--docs-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--docs-primary-hover);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--docs-primary);
+    outline-offset: 4px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--docs-heading);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+.docs-sidebar,
+.docs-main {
+    scrollbar-width: thin;
+    scrollbar-color: #41354f transparent;
+}
+
+.docs-sidebar::-webkit-scrollbar,
+.docs-main::-webkit-scrollbar {
+    width: 6px;
+}
+
+.docs-sidebar::-webkit-scrollbar-track,
+.docs-main::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.docs-sidebar::-webkit-scrollbar-thumb,
+.docs-main::-webkit-scrollbar-thumb {
+    background: #41354f;
+    border-radius: 10px;
+}
+
+.docs-sidebar::-webkit-scrollbar-thumb:hover,
+.docs-main::-webkit-scrollbar-thumb:hover {
+    background: #6f56da;
+}
+
+
+/* =========================================
+   CENTERED CONTAINER
+========================================= */
+
+.docs-container {
+    width: 100%;
+    max-width: var(--docs-container-width);
+    margin: 0 auto;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.docs-header {
+    flex-shrink: 0;
+    height: var(--docs-header-height);
+    background: #15121e;
+    border-bottom: 1px solid var(--docs-border);
+    z-index: 100;
+}
+
+.docs-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.docs-logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.docs-logo img {
+    display: block;
+    width: 185px;
+}
+
+
+/* =========================================
+   DOCUMENTATION LAYOUT
+========================================= */
+
+.docs-layout {
+    display: grid;
+    grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 55px;
+
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.docs-sidebar {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+
+    padding: 35px 20px 35px 0;
+    border-right: 1px solid var(--docs-border);
+}
+
+.docs-nav-group {
+    margin-bottom: 32px;
+}
+
+.docs-nav-group h5 {
+    margin: 0 0 12px;
+    padding: 0 14px;
+    color: var(--docs-heading);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.docs-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    margin-bottom: 3px;
+
+    color: var(--docs-muted);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 7px;
+
+    transition: color 0.2s ease,
+                background 0.2s ease;
+}
+
+.docs-nav a:hover {
+    background: var(--docs-surface);
+    color: var(--docs-heading);
+}
+
+.docs-nav a.active {
+    color: var(--docs-primary-hover);
+    background: var(--docs-primary-light);
+    font-weight: 700;
+}
+
+.docs-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 4px;
+    background: var(--docs-primary);
+}
+
+.docs-sidebar-footer {
+    margin-top: 35px;
+    padding: 20px 14px;
+    border-top: 1px solid var(--docs-border);
+    color: var(--docs-muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.docs-main {
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+
+    padding: 40px 45px 80px 0;
+    overflow-wrap: anywhere;
+}
+
+.docs-main > section {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.docs-main h1 {
+    margin: 0 0 24px;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.docs-main h2 {
+    margin: 45px 0 20px;
+    font-size: 26px;
+}
+
+.docs-main h3 {
+    margin: 30px 0 15px;
+    font-size: 21px;
+}
+
+.docs-main h4 {
+    margin: 25px 0 12px;
+    font-size: 17px;
+}
+
+.docs-main h1,
+.docs-main h2,
+.docs-main h3,
+.docs-main h4 {
+    scroll-margin-top: 25px;
+}
+
+.docs-main p {
+    margin: 0 0 22px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--docs-text);
+}
+
+.docs-main strong {
+    color: var(--docs-heading);
+    font-weight: 700;
+}
+
+.docs-main a {
+    color: var(--docs-primary);
+    font-weight: 600;
+}
+
+.docs-main a:hover {
+    color: var(--docs-primary-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.docs-main ul,
+.docs-main ol {
+    padding-left: 25px;
+    margin: 20px 0;
+}
+
+.docs-main li {
+    padding-left: 5px;
+    margin-bottom: 10px;
+}
+
+.docs-main li::marker {
+    color: var(--docs-primary);
+}
+
+.docs-main hr {
+    border: 0;
+    border-top: 1px solid var(--docs-border);
+    margin: 35px 0;
+}
+
+
+/* =========================================
+   DOCUMENTATION IMAGES
+========================================= */
+
+.docs-main img {
+    display: block;
+    margin: 25px 0;
+    border: 1px solid var(--docs-border);
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   CODE BLOCKS
+========================================= */
+
+.docs-main pre {
+    position: relative;
+    padding: 22px 25px;
+    margin: 25px 0;
+
+    background: #0c0a10;
+    color: #e4d7ff;
+    border: 1px solid var(--docs-border);
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-x: auto;
+    overflow-wrap: normal;
+    tab-size: 4;
+}
+
+.docs-main code {
+    padding: 3px 7px;
+    background: #282035;
+    color: #c9b0ff;
+    border-radius: 4px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.docs-main pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+}
+
+
+/* =========================================
+   DOCUMENTATION TABLES
+========================================= */
+
+.docs-main table {
+    width: 100%;
+    margin: 25px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--docs-border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+.docs-main th {
+    padding: 14px 18px;
+    background: var(--docs-surface);
+    color: var(--docs-heading);
+    font-weight: 700;
+    text-align: left;
+}
+
+.docs-main td {
+    padding: 14px 18px;
+    border-top: 1px solid var(--docs-border);
+}
+
+.docs-main tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+
+/* =========================================
+   INFORMATION BOXES
+========================================= */
+
+.docs-main blockquote,
+.docs-note {
+    margin: 25px 0;
+    padding: 20px 24px;
+    background: rgba(132, 110, 225, 0.10);
+    color: #d2bfff;
+    border: 1px solid #392e4e;
+    border-left: 3px solid var(--docs-primary);
+    border-radius: 8px;
+}
+
+.docs-main blockquote p,
+.docs-note p {
+    margin: 0;
+    color: inherit;
+}
+
+.docs-warning {
+    margin: 25px 0;
+    padding: 20px 24px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.20);
+    border-radius: 8px;
+    color: #f5ce85;
+}
+
+.docs-success {
+    margin: 25px 0;
+    padding: 20px 24px;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.20);
+    border-radius: 8px;
+    color: #86efac;
+}
+
+
+/* =========================================
+   DOCUMENTATION CARDS
+========================================= */
+
+.docs-card {
+    display: block;
+    margin: 20px 0;
+    padding: 25px;
+    background: var(--docs-surface);
+    border: 1px solid var(--docs-border);
+    border-radius: 12px;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.docs-card:hover {
+    border-color: #6f56da;
+    background: #241d33;
+}
+
+.docs-card h3 {
+    margin-top: 0;
+}
+
+.docs-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE STYLING
+========================================= */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --docs-sidebar-width: 240px;
+    }
+
+    .docs-layout {
+        gap: 30px;
+    }
+
+    .docs-main {
+        padding-right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    :root {
+        --docs-header-height: 70px;
+    }
+
+    .docs-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .docs-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .docs-sidebar {
+        height: auto;
+        max-height: 30vh;
+        max-height: 30dvh;
+        padding: 18px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--docs-border);
+    }
+
+    .docs-main {
+        padding: 25px 4px 50px;
+    }
+
+    .docs-logo img {
+        width: 155px;
+    }
+
+    .docs-main h2 {
+        font-size: 23px;
+    }
+
+    .docs-main th,
+    .docs-main td {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+}
